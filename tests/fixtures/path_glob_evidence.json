@@ -1,0 +1,16 @@
+[
+  {
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.13",
+    "applies_to": ["3.13"],
+    "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+    "summary": "Python 3.13 的 Path.glob() 签名包含 recurse_symlinks 参数。"
+  },
+  {
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.12",
+    "applies_to": ["3.12"],
+    "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+    "summary": "python 3.12 的 Path.glob() 签名不包含 recurse_symlinks 参数。"
+  }
+]
