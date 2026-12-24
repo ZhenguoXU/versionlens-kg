@@ -1,0 +1,27 @@
+name: P0 engineering checks
+
+# Dormant until explicitly dispatched after this file is committed and pushed.
+# No dependency installation or publishing steps.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.8"
+      - name: Run dependency-free P0 gate
+        run: python -B scripts/check_project.py --public-only

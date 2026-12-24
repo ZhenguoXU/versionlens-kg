@@ -1,0 +1,5449 @@
+{
+  "dataset": "versionlens-p0-controlled-v1",
+  "annotation_scope": "One manually labeled call per source file; overlapping paired variants of two semantic changes, not independent observations. Gold is separate from assessment inputs. Context/evidence annotations added after review of source and official catalogue; not blinded. Entire dataset is one development partition; no held-out precision estimate.",
+  "scope": "Synthetic controlled regression, not held-out research or a two-interpreter run.",
+  "source_version": "3.12",
+  "target_version": "3.13",
+  "analyzer_python": "3.11.8",
+  "seed": null,
+  "gold_sha256": "d561e9e55bfc747702357046402627eb966679855b1a46b9dbe61067c6427e7e",
+  "evidence_sha256": "f53dbe3b7579dc10188dd7a0c9034b44c6c525f7684ec1dc547e463c33d39a50",
+  "changes_sha256": "5ff56edbf03ec7e6c269bcf0954d087306604ebbb73708765f6a0327e8e56090",
+  "case_count": 40,
+  "groups": {
+    "guard_pair": 8,
+    "pattern_pair": 4,
+    "nested_pair": 2,
+    "invalid_pattern": 4,
+    "dynamic_args": 4,
+    "signature_pair": 4,
+    "identity_pair": 5,
+    "shadow_pair": 3,
+    "branch_pair": 2,
+    "dispatch_pair": 2,
+    "location_pair": 1,
+    "execution_pair": 1
+  },
+  "semantic_change_events": 2,
+  "name_only_baseline": {
+    "count": 40,
+    "accuracy": 0.3,
+    "judgment_coverage": 0.95,
+    "wrong_non_unknown": 28,
+    "false_safe": 0,
+    "confusion": {
+      "risk": {
+        "risk": 10,
+        "not_impacted": 0,
+        "unknown": 0
+      },
+      "not_impacted": {
+        "risk": 6,
+        "not_impacted": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "risk": 22,
+        "not_impacted": 0,
+        "unknown": 2
+      }
+    }
+  },
+  "deterministic_baseline": {
+    "count": 40,
+    "accuracy": 1.0,
+    "judgment_coverage": 0.4,
+    "wrong_non_unknown": 0,
+    "false_safe": 0,
+    "confusion": {
+      "risk": {
+        "risk": 10,
+        "not_impacted": 0,
+        "unknown": 0
+      },
+      "not_impacted": {
+        "risk": 0,
+        "not_impacted": 6,
+        "unknown": 0
+      },
+      "unknown": {
+        "risk": 0,
+        "not_impacted": 0,
+        "unknown": 24
+      }
+    }
+  },
+  "event_matches": 40,
+  "development_checks": {
+    "event_match": 40,
+    "api_match": 40,
+    "argument_match": 40,
+    "object_guard_match": 40,
+    "position_match": 40,
+    "evidence_match": 40
+  },
+  "call_inventory": {
+    "total_syntactic_calls": 154,
+    "confirmed_target_calls": 32,
+    "resolved_other_api_calls": 74,
+    "identity_unresolved_calls": 48
+  },
+  "source_revision_kind": "local_content_hashes_not_committed_snapshot",
+  "code_sha256": {
+    "models.py": "37d4b6260b287fe1612feaf0c728a9d330928750978bee962b4aa79e978fc844",
+    "evidence.py": "d9ee4f081289d7d772c6ea6341d59538c96a7aa95e0c4e0478aa5322e88158b5",
+    "changes.py": "8709a2f688402b973bc3f62614863f36b819a782a15576c2e750dbf6be457000",
+    "scanner.py": "cec3f2d86643b07c77a29e6c4fc51cbe6fafd833b71725fbe833576166c94f33",
+    "assessment.py": "c87f276b35b3ee89b32dee265bf7ca972c24f6dfa5916cf043ca5fcb86580a8a",
+    "report.py": "bfced2645cece7dbff6e8530941da37303a42bc1753de5de1cba741168694e73",
+    "cli.py": "66176426389fef57abcebdf155c826b8ffbd051e508584a4e7b1e0e0701b28c7",
+    "evaluate_p0.py": "34b8939de9679d6e4fa96ba3f6468176a0dd7e67a205c3a331a3ea2c4d0d5a90"
+  },
+  "failures": [],
+  "cases": [
+    {
+      "case_id": "plain_terminal",
+      "group_id": "guard_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "4fabfd15e63d5d98514854bcdbb6d75226e0ab9b335668376b090a0682a007ca",
+      "location": {
+        "file": "plain_terminal.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "same_guard",
+      "group_id": "guard_pair",
+      "expected": "not_impacted",
+      "actual": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "same_object_guard"
+      ],
+      "file_sha256": "0e04401480128ce3240969945096007691feb297845169da1b6b300a9f485d23",
+      "location": {
+        "file": "same_guard.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "same_object_is_dir",
+            "guards": [
+              {
+                "line": 4,
+                "expression": "p.is_dir()",
+                "receiver": "p"
+              }
+            ]
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wrong_guard",
+      "group_id": "guard_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "04d90071ad9ea54673420c0e6394e72ffabb1c78317a00c712c3f193e09ef2d6",
+      "location": {
+        "file": "wrong_guard.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "other_object_is_dir",
+            "guards": [
+              {
+                "line": 4,
+                "expression": "root.is_dir()",
+                "receiver": "root"
+              }
+            ]
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "trailing_slash",
+      "group_id": "pattern_pair",
+      "expected": "not_impacted",
+      "actual": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "directory_only_pattern"
+      ],
+      "file_sha256": "3aec35e9358b10b6b55ac4def183fdbb1dfcfddd27f6a642704799f0e0260f7d",
+      "location": {
+        "file": "trailing_slash.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 25
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**/",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**/\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "nested_terminal",
+      "group_id": "nested_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "3ce3508f003e2028b4335cb95fbae0516e6808c72c238b83ac6598cf7408af2a",
+      "location": {
+        "file": "nested_terminal.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 31
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "assets/**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"assets/**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "nested_trailing",
+      "group_id": "nested_pair",
+      "expected": "not_impacted",
+      "actual": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "directory_only_pattern"
+      ],
+      "file_sha256": "efd962fc9a57c84be82d2ea7cec28e4dc335048d9252ecb7a3e6810e738721b7",
+      "location": {
+        "file": "nested_trailing.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 32
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "assets/**/",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"assets/**/\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "nonterminal",
+      "group_id": "pattern_pair",
+      "expected": "not_impacted",
+      "actual": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "not_terminal_recursive"
+      ],
+      "file_sha256": "ad08d8cf942187602948f28cbac04ded95d29871354fa1833bf26ef35d2aa26d",
+      "location": {
+        "file": "nonterminal.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 30
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**/*.txt",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**/*.txt\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ordinary_wildcard",
+      "group_id": "pattern_pair",
+      "expected": "not_impacted",
+      "actual": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "not_terminal_recursive"
+      ],
+      "file_sha256": "cd5e6c4ff3405f69421cd39daf06b7077c371935735c627badddc1ac205d6378",
+      "location": {
+        "file": "ordinary_wildcard.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 27
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "*.txt",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"*.txt\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "embedded_star",
+      "group_id": "pattern_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "unsupported_pattern",
+        "unsupported_pattern"
+      ],
+      "file_sha256": "d71d403a0034ea955c46367f8133e720831faa007f076e5b12fd3fb2543c40eb",
+      "location": {
+        "file": "embedded_star.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 28
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "item**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"item**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "empty_pattern",
+      "group_id": "invalid_pattern",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "unsupported_pattern",
+        "unsupported_pattern"
+      ],
+      "file_sha256": "332e721abbf9df332682e10567029f197ff5786b7a97c75a106a32894a0b439f",
+      "location": {
+        "file": "empty_pattern.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 22
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "absolute_pattern",
+      "group_id": "invalid_pattern",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "unsupported_pattern",
+        "unsupported_pattern"
+      ],
+      "file_sha256": "b08922fa5c40833b5ba1f9fe6ca037a6abef3956c11808ced589b584ce01841d",
+      "location": {
+        "file": "absolute_pattern.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 25
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "/**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"/**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "backslash",
+      "group_id": "invalid_pattern",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "unsupported_pattern",
+        "unsupported_pattern"
+      ],
+      "file_sha256": "375f1fec3d2dbd0da6fbd57ef068275f1765a5baba07005c2c38c6bd0ae3ed88",
+      "location": {
+        "file": "backslash.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 32
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "assets\\**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"assets\\\\**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "bracket_pattern",
+      "group_id": "invalid_pattern",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "unsupported_pattern",
+        "unsupported_pattern"
+      ],
+      "file_sha256": "0ea6653aa5c846798e19f69faed0163cec0d0edf7c8e60acec2d97f9d51dcd9d",
+      "location": {
+        "file": "bracket_pattern.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 29
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "[ab]/**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"[ab]/**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dynamic_pattern",
+      "group_id": "dynamic_args",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "dynamic_or_invalid_arguments",
+        "dynamic_or_invalid_arguments"
+      ],
+      "file_sha256": "eae7f5ac77f897dee440fef86d9ebada8a89d8a30c0a22bfc97cfedd7523fa94",
+      "location": {
+        "file": "dynamic_pattern.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 27
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "pattern"
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dynamic_kwargs",
+      "group_id": "dynamic_args",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "dynamic_or_invalid_arguments",
+        "dynamic_or_invalid_arguments"
+      ],
+      "file_sha256": "8d5d0676c587cce7e98098d491dae678e030bd11eb82c0d4ea42d050128a8d70",
+      "location": {
+        "file": "dynamic_kwargs.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 35
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": null,
+            "expression": "options"
+          }
+        ],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dynamic_star",
+      "group_id": "dynamic_args",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "dynamic_or_invalid_arguments",
+        "dynamic_or_invalid_arguments"
+      ],
+      "file_sha256": "d305f80f820925b3a3652f37b3e12a9ace5ee7aa27b9222b18ea437e7c4d9951",
+      "location": {
+        "file": "dynamic_star.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 25
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "*args"
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "explicit_new_keyword",
+      "group_id": "signature_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "source_incompatible",
+        "source_incompatible"
+      ],
+      "file_sha256": "3b10a91976c8d9cf912247c3f36ff34ec079d03d9beb8725bfe6d614fddae042",
+      "location": {
+        "file": "explicit_new_keyword.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 48
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "recurse_symlinks",
+            "expression": "False"
+          }
+        ],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "old_keyword",
+      "group_id": "signature_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "99b1125a0ab81b5e6282a0cf60610a04b9fa4a83b91a975be31dfe27f4f13888",
+      "location": {
+        "file": "old_keyword.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 46
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "case_sensitive",
+            "expression": "False"
+          }
+        ],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dynamic_old_keyword",
+      "group_id": "signature_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "dynamic_or_invalid_arguments",
+        "dynamic_or_invalid_arguments"
+      ],
+      "file_sha256": "909f1e8729096f6c6f9d54b1947620c8cf0b494a15168d84d631f273cfaa957c",
+      "location": {
+        "file": "dynamic_old_keyword.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 45
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "case_sensitive",
+            "expression": "flag"
+          }
+        ],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "keyword_pattern",
+      "group_id": "signature_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "d892f5799ae6cfd47f214c7ce218f37e57eb2fa7f9bce9ccaaf355bbe422a299",
+      "location": {
+        "file": "keyword_pattern.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 32
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [],
+        "keywords": [
+          {
+            "name": "pattern",
+            "expression": "\"**\""
+          }
+        ],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "invalid_duplicate",
+      "group_id": "dynamic_args",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "dynamic_or_invalid_arguments",
+        "dynamic_or_invalid_arguments"
+      ],
+      "file_sha256": "123bf669d7381ac5be2e01150923992c289c3c21ff1c06542069952e67a16807",
+      "location": {
+        "file": "invalid_duplicate.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 38
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "pattern",
+            "expression": "\"**\""
+          }
+        ],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unknown_receiver",
+      "group_id": "identity_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "b4322dd8e10fc254851897da57cd7e0844f3dc444420ac2dd6bd61adb78b21e0",
+      "location": {
+        "file": "unknown_receiver.py",
+        "line": 2,
+        "column_utf8": 13,
+        "end_line": 2,
+        "end_column_utf8": 28
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "aliased_import",
+      "group_id": "identity_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "1b5ba21667adc9b7f99e0f4fdffdb4387b2dbda733c0cdafa3be366527e5e6d8",
+      "location": {
+        "file": "aliased_import.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "class_alias",
+      "group_id": "identity_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "12b7cf90012a5598cb03895cb11b5f01f6e6a6b4e1fda63e757a4760fe8fc913",
+      "location": {
+        "file": "class_alias.py",
+        "line": 4,
+        "column_utf8": 9,
+        "end_line": 4,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "receiver_alias",
+      "group_id": "identity_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "3528a893bb6d6ffd3a8661cf39436ecd90d0a794ae352910e1b4727024ac1a5d",
+      "location": {
+        "file": "receiver_alias.py",
+        "line": 4,
+        "column_utf8": 9,
+        "end_line": 4,
+        "end_column_utf8": 25
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "alias",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "parameter_shadow",
+      "group_id": "shadow_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "349498467b99ef1abad5f6639f3d27bb0034c0acaf7cbb5aa379675a69a18e66",
+      "location": {
+        "file": "parameter_shadow.py",
+        "line": 3,
+        "column_utf8": 13,
+        "end_line": 3,
+        "end_column_utf8": 30
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "P(\".\")",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "late_local_shadow",
+      "group_id": "shadow_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "a040c369e8de1552e18c926d79fc2f5c20db039e4b2724b412dbd99e25ba0d00",
+      "location": {
+        "file": "late_local_shadow.py",
+        "line": 3,
+        "column_utf8": 4,
+        "end_line": 3,
+        "end_column_utf8": 21
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "P(\".\")",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "module_rebind",
+      "group_id": "shadow_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "397c12ee8f831c7a1abdce40889de29303cbfea29eb3b8d76fe3a80e788d0fba",
+      "location": {
+        "file": "module_rebind.py",
+        "line": 4,
+        "column_utf8": 0,
+        "end_line": 4,
+        "end_column_utf8": 15
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "branch_conflict",
+      "group_id": "branch_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "7b438ecdafaf5b2e473f04eca15440d355a886f599db1aefab0d5422ea781407",
+      "location": {
+        "file": "branch_conflict.py",
+        "line": 5,
+        "column_utf8": 9,
+        "end_line": 5,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "branch_agreement",
+      "group_id": "branch_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "e87c8136ec27688a5bc8004681e9f0afcd8c52f5ab776de55f97b83eaa27e93d",
+      "location": {
+        "file": "branch_agreement.py",
+        "line": 7,
+        "column_utf8": 9,
+        "end_line": 7,
+        "end_column_utf8": 25
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "alias",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 8,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dynamic_getattr",
+      "group_id": "dispatch_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "unknown",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "e9f9f35caeeb0fbd68662ff484afe5d48bd32cf2b6d22e395931db3840b705d7",
+      "location": {
+        "file": "dynamic_getattr.py",
+        "line": 3,
+        "column_utf8": 0,
+        "end_line": 3,
+        "end_column_utf8": 27
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": null,
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "bound_method",
+      "group_id": "dispatch_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "unknown",
+      "reasons": [
+        "identity_unresolved"
+      ],
+      "file_sha256": "10443eb1c7d93d22359046c928b86ded60ae1b53bc3a0d5bef39b45db4ba631e",
+      "location": {
+        "file": "bound_method.py",
+        "line": 4,
+        "column_utf8": 0,
+        "end_line": 4,
+        "end_column_utf8": 7
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": null,
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": null,
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "unknown",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "other_glob",
+      "group_id": "identity_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {},
+      "actual_events": {},
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "different_api"
+      ],
+      "file_sha256": "65ee315365711057180a74fc0b9789738f982095c1417f6e7df49d15f199f113",
+      "location": {
+        "file": "other_glob.py",
+        "line": 2,
+        "column_utf8": 0,
+        "end_line": 2,
+        "end_column_utf8": 12
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "glob.glob",
+        "pattern": null,
+        "pattern_known": false,
+        "receiver": "g",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {}
+    },
+    {
+      "case_id": "or_guard",
+      "group_id": "guard_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "downstream_unproved"
+      ],
+      "file_sha256": "8b58205ea6d3ab8b0143c11b5aae63071ad8026124eb9938cabc8dbba9e207ea",
+      "location": {
+        "file": "or_guard.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "unknown",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "early_continue",
+      "group_id": "guard_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "downstream_unproved"
+      ],
+      "file_sha256": "e7579402cda2c09dba2411805bd1064c592ead77418a6f804b960a7dc441460e",
+      "location": {
+        "file": "early_continue.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 6,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "unknown",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "rebound_result",
+      "group_id": "guard_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "downstream_unproved"
+      ],
+      "file_sha256": "6b255edde132d05e7310f943a43a58189c541f3bf2ea1fb17711f4b5c8161f08",
+      "location": {
+        "file": "rebound_result.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "guard_then_escape",
+      "group_id": "guard_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "downstream_unproved"
+      ],
+      "file_sha256": "e8c5506cda01f954b0f06ca1a3aaf82937fbc36eb7fa750e379418eac0447a9d",
+      "location": {
+        "file": "guard_then_escape.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "same_object_is_dir",
+            "guards": [
+              {
+                "line": 4,
+                "expression": "p.is_dir()",
+                "receiver": "p"
+              }
+            ]
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "no_downstream",
+      "group_id": "guard_pair",
+      "expected": "unknown",
+      "actual": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "downstream_unproved"
+      ],
+      "file_sha256": "dc00f1f291e5dabf896f09a7ad721bccc02e2d0f2f5764e94d5ad349920aafe7",
+      "location": {
+        "file": "no_downstream.py",
+        "line": 3,
+        "column_utf8": 0,
+        "end_line": 3,
+        "end_column_utf8": 15
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "non_ascii",
+      "group_id": "location_pair",
+      "expected": "not_impacted",
+      "actual": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "not_terminal_recursive"
+      ],
+      "file_sha256": "5d7d40df309b2dedc9651e25075c3856a9696e9646833b47ad31c711cd996900",
+      "location": {
+        "file": "non_ascii.py",
+        "line": 3,
+        "column_utf8": 14,
+        "end_line": 3,
+        "end_column_utf8": 32
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "*.txt",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"*.txt\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "never_execute",
+      "group_id": "execution_pair",
+      "expected": "risk",
+      "actual": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "actual_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "event_match": true,
+      "name_only": "risk",
+      "reasons": [
+        "keyword_addition_only",
+        "non_directory_iterdir"
+      ],
+      "file_sha256": "6583550392ad3b02621eb59bc96ceddab78add7f72d4b4bfa00e37404c57df63",
+      "location": {
+        "file": "never_execute.py",
+        "line": 3,
+        "column_utf8": 9,
+        "end_line": 3,
+        "end_column_utf8": 24
+      },
+      "api_match": true,
+      "argument_match": true,
+      "object_guard_match": true,
+      "position_match": true,
+      "evidence_match": true,
+      "actual_context": {
+        "api": "pathlib.Path.glob",
+        "pattern": "**",
+        "pattern_known": true,
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "api_resolution": "resolved",
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "actual_references": {
+        "signature": [
+          {
+            "role": "before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ],
+        "behavior": [
+          {
+            "role": "before",
+            "evidence_id": "glob-terminal-star-312",
+            "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "after",
+            "evidence_id": "glob-terminal-star-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_source",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "directory_filter_target",
+            "evidence_id": "glob-trailing-slash-312-313",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12",
+              "3.13"
+            ]
+          },
+          {
+            "role": "downstream",
+            "evidence_id": "iterdir-nondirectory-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "guard",
+            "evidence_id": "is-dir-check-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          },
+          {
+            "role": "signature_before",
+            "evidence_id": "glob-signature-312",
+            "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.12",
+            "applies_to": [
+              "3.12"
+            ]
+          },
+          {
+            "role": "signature_after",
+            "evidence_id": "glob-signature-313",
+            "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+            "doc_version": "3.13",
+            "applies_to": [
+              "3.13"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

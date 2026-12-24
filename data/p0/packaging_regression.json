@@ -1,0 +1,89 @@
+{
+  "schema_version": "p0-packaging-regression-v1",
+  "reference_baseline": "data/p0/baseline_result.json",
+  "reference_baseline_sha256": "1fe853b10c46d0c7ac52da91ef5112fb5b5c5dd3f1ae3c2e7b2e4f59c478d084",
+  "accepted_pre_packaging_archive": "data/p0/archive/p0-pre-packaging.zip",
+  "archive_sha256": "c763319ce12274ba79711bd168807bd337f413771cb20a0773b2e18a85f4dcda",
+  "archive_file_count": 79,
+  "archived_manifest_sha256": "62c64f7b83710b39b08e6ca110365dac760aca53be146272a463539441df9c4f",
+  "analyzer_python": "3.11.8",
+  "only_expected_result_difference": [
+    "code_sha256"
+  ],
+  "code_sha256": {
+    "versionlens_kg/models.py": "37d4b6260b287fe1612feaf0c728a9d330928750978bee962b4aa79e978fc844",
+    "versionlens_kg/evidence.py": "48191feb85e2798545b4dccf1dd7d211dfb4dc71c3f5b4c324f5bddd11cf2724",
+    "versionlens_kg/changes.py": "f645dd2322f630b6f2f656dc2695aa9b2bb874ef59f9a7f225881a4d8fff63ec",
+    "versionlens_kg/scanner.py": "cec3f2d86643b07c77a29e6c4fc51cbe6fafd833b71725fbe833576166c94f33",
+    "versionlens_kg/assessment.py": "e5c524891436c3403f4d5873560253cd50464837ea71be5201e742df991afb91",
+    "versionlens_kg/report.py": "960473c6140e501bd93e804ae92f5571d9be0b4494e4494976456223a1d2fdda",
+    "versionlens_kg/cli.py": "d17bab86a222522f574e42afdbf34ba2a23c383d27d9747fcaefe64fc51edb26",
+    "versionlens_kg/paths.py": "edfd2c78fca40592193c61b412e947e46f27f41419dc7e23b0feb10ae2c56487",
+    "versionlens_kg/__init__.py": "ad370e9b44702970fedc8f2632663036610b2a0b2a38ccd06b794f6a92d52e16",
+    "versionlens_kg/__main__.py": "98dd186fe5768974984db39ab0e2d2a4f5c96f59afc108ae42ba8ce8bb781fb1",
+    "evaluate_p0.py": "351d98fbb788ec4da90f50ab28552403e4763ec7fc77e7cd727513ef6dc2878b",
+    "models.py": "0b2c974ee5bfa908059cc3e2b405d804073a0c7b946c21e2a0f18d4b58d8fe3f",
+    "evidence.py": "f35eff7a1e3872eb8c2fc5a0ea2c6b5db11d9a8150c4e678aff53cb85b70dec6",
+    "changes.py": "fb9fae2f04ff3b9094be4127adba59ecd04f53067ad36e99508f70d834e477fe",
+    "scanner.py": "bb75735759ff58c147e0a11be2d251bb7650aeb9495b1e30657b3c4a3791903c",
+    "assessment.py": "e6c1f1c61997e9cafb4159835f9cfd1037f7f6d4de04a51d5ae5cddd80e6471e",
+    "report.py": "cfa564c64cb2572da2a69229a2ec60e167b4e88780683f1587f0b392ad2c03af",
+    "cli.py": "0bbfb54c0a990537f6478076db53be5bdf988152c3506090977a13822f38302a"
+  },
+  "scope": "Current code paths and fingerprints after package relocation; original baseline and pre-packaging worktree archive retained without alteration. All other fields matched on recorded interpreter. Not a new research result.",
+  "local_verification": {
+    "date": "2026-12-24",
+    "analyzer_python": "3.11.8",
+    "unittest_passed": 84,
+    "new_packaging_tests": 10,
+    "project_gate_exit": 0,
+    "controlled_cases": 40,
+    "all_non_fingerprint_fields_equal": true,
+    "pre_packaging_archive_members_verified": 79,
+    "archived_original_evaluate_equal": true,
+    "wheel_check_exit": 0,
+    "wheel_status": "local_wheel_verified_without_installation",
+    "setuptools": "68.2.2",
+    "wheel_tool": "0.41.2",
+    "wheel_module_files": 10,
+    "wheel_catalogue_files": 2,
+    "wheel_source_and_console_function_reports_equal": true,
+    "actual_install_or_publish": false,
+    "real_case_existing_materials": {
+      "exit": 0,
+      "archive_verified_files": 26,
+      "source_verified_files": 26,
+      "original_report": "byte_identical",
+      "report_reexecuted": false
+    },
+    "workflow_yaml_locally_parsed": true,
+    "remote_workflow_executed": false,
+    "paired_runtime_reexecuted": false
+  },
+  "public_baseline_subset": {
+    "path": "data/p0/archive/p0-public-baseline.zip",
+    "sha256": "1bdcd8d97b3657169540eac31282cb32655fb5fef90c7bbbd8a51a5ae21c15f0",
+    "members": 53,
+    "source_manifest_sha256": "62c64f7b83710b39b08e6ca110365dac760aca53be146272a463539441df9c4f",
+    "contains_original_baseline_and_code": true,
+    "contains_external_raw_report": false,
+    "note": "Public-safe derived subset: original file bytes; the complete 79-member archive remains local and is not replaced."
+  },
+  "publication_preparation": {
+    "date": "2026-12-24",
+    "local_full_tests_passed": 85,
+    "public_tests_passed": 80,
+    "public_tests_skipped_local_materials": 5,
+    "public_gate_exit": 0,
+    "full_local_gate_exit": 0,
+    "remote_workflow_executed": false,
+    "candidate_rescanned": false,
+    "original_full_archive_and_report_retained_locally": true,
+    "excluded_from_public_commit": [
+      "data/p0/archive/p0-pre-packaging.zip",
+      "data/p0/real_case_musicorganizer/report.json",
+      "data/p0/worktree_manifest.json"
+    ],
+    "scope": "Local/public distinction; original acceptance and prior verification records unchanged."
+  }
+}

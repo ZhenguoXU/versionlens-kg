@@ -1,0 +1,63 @@
+[
+  {
+    "change_id": "glob-signature-312-313",
+    "api": "pathlib.Path.glob",
+    "source_version": "3.12",
+    "target_version": "3.13",
+    "change_type": "signature",
+    "before": "无 recurse_symlinks 关键字参数。",
+    "after": "新增 recurse_symlinks 关键字参数，默认 False。",
+    "trigger": {
+      "kind": "keyword_added",
+      "keyword": "recurse_symlinks"
+    },
+    "evidence_roles": {
+      "before": [
+        "glob-signature-312"
+      ],
+      "after": [
+        "glob-signature-313"
+      ]
+    }
+  },
+  {
+    "change_id": "glob-terminal-star-312-313",
+    "api": "pathlib.Path.glob",
+    "source_version": "3.12",
+    "target_version": "3.13",
+    "change_type": "behavior",
+    "before": "末尾独立 ** 路径组件仅匹配目录。",
+    "after": "末尾独立 ** 路径组件可匹配文件及目录；尾随斜杠在两版都限制为目录。",
+    "trigger": {
+      "kind": "terminal_component",
+      "component": "**",
+      "trailing_separator": false
+    },
+    "evidence_roles": {
+      "before": [
+        "glob-terminal-star-312"
+      ],
+      "after": [
+        "glob-terminal-star-313"
+      ],
+      "directory_filter_source": [
+        "glob-trailing-slash-312-313"
+      ],
+      "directory_filter_target": [
+        "glob-trailing-slash-312-313"
+      ],
+      "downstream": [
+        "iterdir-nondirectory-313"
+      ],
+      "guard": [
+        "is-dir-check-313"
+      ],
+      "signature_before": [
+        "glob-signature-312"
+      ],
+      "signature_after": [
+        "glob-signature-313"
+      ]
+    }
+  }
+]

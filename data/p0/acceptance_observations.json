@@ -1,0 +1,251 @@
+{
+  "schema_version": "p0-acceptance-observations-v1",
+  "reported_on": "2026-12-24",
+  "provenance": "Separate local verification observations communicated in chat. These are project-local verification records, not an independent third-party audit. Earlier observations had no raw runtime JSON, interpreter paths, signature logs, private repository source or scan output supplied to Dot; the later real static report was retained separately. Do not represent these as personal user execution or a Dot-run experiment.",
+  "prior_worktree": {
+    "base_commit": "fea8c7f8c8857a443f818b595b41e50f7feff075",
+    "committed_snapshot": false,
+    "note": "A separate local verification session tested the earlier uncommitted P0 increment; the final audit adds decoding, annotations and report inventory. No change to the replay script or fixture tree in this audit. Historical run-time hashes were not supplied."
+  },
+  "owner_static_recheck": {
+    "environment": "Python01",
+    "analyzer_python": "3.11.8",
+    "tests_run": 49,
+    "tests_passed": 49,
+    "controlled_cases_matching": 40,
+    "non_abstained_coverage": 0.4,
+    "scope": "Prior development dataset, not held-out or real-world accuracy.",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "owner_pair_replay": {
+    "command_template": "python -B replay_pair.py --python312 \"<existing signed CPython 3.12.16 executable>\" --python313 \"<existing signed CPython 3.13.16 executable>\"",
+    "source_runtime": "CPython 3.12.16",
+    "target_runtime": "CPython 3.13.16",
+    "signature_valid_reported_by_owner": true,
+    "status": "verified",
+    "comparison": [],
+    "observations": {
+      "glob_terminal_double_star": {
+        "3.12": "directories only in fixed tree",
+        "3.13": "files and directories in fixed tree"
+      },
+      "unguarded_313": "NotADirectoryError for non-directory result",
+      "root_guard_313": "NotADirectoryError for non-directory result",
+      "same_result_guard_313": "No such error in this tree",
+      "trailing_slash": "No non-directory error in the observed tree"
+    },
+    "scope": "Fixed controlled replay only; other OSError, symlink, filesystem mutation, OS and external repository conditions not ruled out.",
+    "raw_output_received": false,
+    "current_replay_inputs_sha256": {
+      "replay_pair.py": "e7625b99cd1dc067d90456894d2d02f2a643ccaca6e6d5f04dd788ba6be5faa9",
+      "data/p0/replay_tree/sentinel.txt": "575dd8593da427a7390d73e88037f522f4878e25a200324981934ac991fd7182",
+      "data/p0/replay_tree/assets/nested.txt": "cc0b91adb43117c8e263509771d634720a34b23098a434ea90073b7e96ab1d99"
+    },
+    "hash_note": "Current local fingerprints captured after the local verification report, not independently supplied historical execution fingerprints.",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "owner_real_repository_smoke": {
+    "command_template": "python -B cli.py \"<authorized local repository>\" --source 3.12 --target 3.13",
+    "files_scanned": 2,
+    "diagnostics": 0,
+    "unknown_judgments": 42,
+    "confirmed_target_hits": 0,
+    "file_hashes_unchanged_reported": true,
+    "git_status_unchanged_reported": true,
+    "source_shared": false,
+    "raw_output_received": false,
+    "scope": "separate-local-recheck-reported read-only smoke test on a private real repository, not a true positive. Unknown judgments include ordinary unresolved calls. No whole-repository safety or migration precision claim. No per-call labels supplied.",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "owner_adversarial_observations": {
+    "bom_earlier_version": "Valid UTF-8 BOM source produced SyntaxError U+FEFF; without BOM same source scanned. Unknown, not safe.",
+    "unrelated_global": "Function with unrelated global declaration produces conservative unknown calls.",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "dot_current_recheck": {
+    "analyzer_python": "3.11.8",
+    "unittest_passed": 74,
+    "controlled_cases": 40,
+    "note": "Seven new artifact verification and mixed-coverage tests; analyzer unchanged. At the time, separate local recheck of this increment was pending; subsequently reported in owner_followup_74."
+  },
+  "prior_dot_recheck": {
+    "analyzer_python": "3.11.8",
+    "unittest_passed": 54,
+    "controlled_cases": 40,
+    "note": "Current Dot checks; a separate local recheck had not yet repeated these post-fix results. See baseline_result.json and worktree_manifest.json."
+  },
+  "owner_followup_54": {
+    "reported_on": "2026-12-24",
+    "analyzer_python": "3.11.8",
+    "tests_passed": 54,
+    "encoding": "UTF-8 BOM and Latin-1 coding declaration scanned; invalid UTF-8 source_scan_failed/unknown.",
+    "protection": "OR and rebound unknown; same-object guard excludes only the specific mechanism; root guard risk.",
+    "manifest": {
+      "files_matched": 71,
+      "status_entries_excluding_manifest_matched": 66,
+      "git_diff_check_exit": 0,
+      "note": "Only LF/CRLF warnings; git diff --check alone does not check untracked files."
+    },
+    "provenance": "Separate local verification result reported in chat, not re-created runtime output or personal user execution.",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "real_positive_candidate": {
+    "repository": "https://github.com/BangaWanga/MusicOrganizer",
+    "commit": "b4be2599a77c5efbeec56ca1eef381d2d30c2455",
+    "source_url": "https://github.com/BangaWanga/MusicOrganizer/blob/b4be2599a77c5efbeec56ca1eef381d2d30c2455/files.py#L7-L15",
+    "caller_url": "https://github.com/BangaWanga/MusicOrganizer/blob/b4be2599a77c5efbeec56ca1eef381d2d30c2455/app.py#L15",
+    "glob_location": {
+      "file": "files.py",
+      "line": 9,
+      "column_utf8": 21,
+      "end_column_utf8": 56
+    },
+    "downstream_location": {
+      "line": 11,
+      "column_utf8": 20,
+      "end_column_utf8": 39
+    },
+    "owner_independently_reviewed_public_page": true,
+    "observation": "Recursive glob result logged and then iterated as a directory; no same-result is_dir guard.",
+    "manual_expected": {
+      "signature": "not_impacted",
+      "behavior": "risk"
+    },
+    "status": "local_static_scan_confirmed_report_verified",
+    "versionlens_scan_performed": true,
+    "runtime_reproduction_performed": false,
+    "note": "Prior manual observation preserved. The user authorized continuation and snapshot download; a separate local verification session downloaded and scanned the existing fixed commit. Dot verified original report and hashes only. No candidate program execution or failure reproduction.",
+    "pre_scan_status": "manual_source_observation_only",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "synthetic_nested_iteration": {
+    "fixture": "tests/fixtures/nested_iteration_sample.py",
+    "fixture_sha256": "14b3be9005708eaec7d0699e940280aae5b1723ccdc5af809c94397ded7e45c2",
+    "test_module": "tests/test_nested_iteration.py",
+    "new_test_methods": 13,
+    "before_patch": {
+      "risk": "Existing scanner already links simple nested for after ordinary print.",
+      "overconfident_cases": [
+        "preceding opaque callback",
+        "shadowed print",
+        "uncertain preceding branch"
+      ],
+      "guarded_nested": "Same-object guard fact found but restricted loop body incomplete; overall unknown."
+    },
+    "after_patch": {
+      "signature": "not_impacted",
+      "behavior": "risk",
+      "location": {
+        "line": 7,
+        "column_utf8": 17,
+        "end_line": 7,
+        "end_column_utf8": 51
+      },
+      "downstream": [
+        {
+          "api": "pathlib.Path.iterdir",
+          "line": 9,
+          "column_utf8": 21,
+          "expression": "entry.iterdir()",
+          "receiver": "entry",
+          "guard_status": "no_recognized_guard",
+          "guards": []
+        }
+      ],
+      "behavior_reason": "non_directory_iterdir",
+      "guarded_nested": "unknown; no extension of safe exclusion",
+      "uncertain_prelude": "unknown for behavior, including opaque callbacks, shadowed builtins, inconsistent branches and unmodeled controls"
+    },
+    "scope": "Independently authored synthetic fixture, separate from 40-case development dataset; static only, not real-source scan."
+  },
+  "real_static_scan": {
+    "record": "real_case_musicorganizer/record.json",
+    "report": "real_case_musicorganizer/report.json",
+    "report_sha256": "d3eed09eaa9bd2e05e6700a918ff945596f58bcabcabe84360e3426390eadb04",
+    "source_files_verified_against_zip": 26,
+    "report_check": {
+      "files_discovered": 9,
+      "files_scanned": 8,
+      "diagnostics": 1,
+      "confirmed_targets": 1,
+      "judgments": {
+        "risk": 1,
+        "not_impacted": 1,
+        "unknown": 146
+      }
+    },
+    "diagnostic": "recorder.py:21 IndentationError; scan coverage gap",
+    "reported_exit_code": 2,
+    "scope": "One selected real target with supporting evidence; not full coverage or measured real precision.",
+    "historical_pre_post_hash_unchanged": "Separate local verification reported; raw logs not supplied",
+    "dot_reexecuted_scan": false,
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "prior_dot_recheck_nested_iteration": {
+    "analyzer_python": "3.11.8",
+    "unittest_passed": 67,
+    "controlled_cases": 40,
+    "note": "Current Dot verification; separate local post-patch rerun pending at the time. Candidate was not fetched locally or scanned."
+  },
+  "owner_followup_74": {
+    "reported_on": "2026-12-24",
+    "reported_local_time": "09:37:36+08:00",
+    "provenance": "Separate local verification results reported in chat, for preceding 77-file worktree; not a Dot-executed scan or personal user signoff.",
+    "analyzer_environment": "Python01",
+    "analyzer_python": "3.11.8",
+    "unittest_run": 74,
+    "unittest_passed": 74,
+    "unittest_seconds": 1.34,
+    "evaluate_p0_saved_baseline_equal_after_newline_normalization": true,
+    "owner_report_sha256_byte_identical": true,
+    "verify_real_case_existing": {
+      "archive_verified_files": 26,
+      "source_verified_files": 26,
+      "owner_report_check": "byte_identical",
+      "scope": "Integrity and retained-report consistency only, no candidate rescan or execution"
+    },
+    "previous_manifest": {
+      "sha256": "eb32bf8970b9d08c97f5420b26e0efad2fce02398186270480963290b0eb6872",
+      "file_count": 77,
+      "all_hashes_matched": true,
+      "status_entries_excluding_manifest": 72,
+      "status_matched": true
+    },
+    "git_diff_check": {
+      "exit_code": 0,
+      "warnings": "LF/CRLF only",
+      "untracked_files_checked_by_git_diff_check": false
+    },
+    "scope_limits": {
+      "candidate_manual_read": true,
+      "owner_static_scan": true,
+      "all_calls_independently_annotated": false,
+      "real_protected_negative_verified": false,
+      "actual_candidate_failure_reproduced": false,
+      "real_precision_or_generalization_verified": false
+    },
+    "p0_signoff": "pending_owner_explicit_signoff",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "p0_bounded_exit": {
+    "state": "evidence_ready_pending_owner_signoff",
+    "independent_recheck_recorded": true,
+    "research_and_full_repository_coverage_not_verified": true,
+    "independent_recheck_actor": "separate local verification session (reported in chat)",
+    "personal_user_execution_or_signoff": false
+  },
+  "attribution_correction": {
+    "reported_on": "2026-12-24",
+    "reported_local_time": "09:39:17+08:00",
+    "independent_execution_actor": "separate local verification session (reported in chat)",
+    "user_role": "Authorized continuation and download of the fixed snapshot; did not personally perform these checks or sign off P0.",
+    "legacy_field_semantics": "Historical owner_* keys and owner_reported_fixed_tree_replay identifiers are retained for schema/benchmark compatibility; independent execution and reporting refer to the separate local verification session (reported in chat), not personal user execution or signoff.",
+    "stage_signoff": "pending_owner_explicit_signoff"
+  },
+  "p0_signoff_update": {
+    "reported_on": "2026-12-24",
+    "reported_local_time": "09:56:46+08:00",
+    "state": "user_confirmed_original_bounded_p0_acceptance",
+    "scope": "Original bounded engineering acceptance only; prior pending-signoff records are historical, not altered execution facts."
+  }
+}

@@ -1,6 +1,5 @@
-def select_evidence(records,api,target_version):
-    matches=[]
-    for record in records:
-        if record['api']==api and target_version in record["applies_to"]:
-            matches.append(record)
-    return matches
+"""Compatibility import for the pre-package P0 interface."""
+import sys
+from versionlens_kg import evidence as _implementation
+
+sys.modules[__name__] = _implementation

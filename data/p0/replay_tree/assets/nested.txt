@@ -1,0 +1,1 @@
+VersionLens nested regular-file sentinel.

@@ -1,0 +1,14 @@
+*.py text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.MD text eol=lf
+*.json text eol=lf
+data/p0/controlled_cases/** -text
+data/p0/path_glob_evidence.json -text
+data/p0/change_events.json -text
+data/p0/controlled_gold.json -text
+data/p0/baseline_result.json -text
+data/p0/real_case_musicorganizer/report.json -text
+data/p0/replay_tree/** -text
+*.zip binary

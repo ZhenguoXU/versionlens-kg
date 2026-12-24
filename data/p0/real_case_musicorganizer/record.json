@@ -1,0 +1,342 @@
+{
+  "schema_version": "p0-real-static-record-v1",
+  "case_id": "musicorganizer-b4be259-files-glob",
+  "partition": "engineering_acceptance_only_not_research_holdout",
+  "repository_url": "https://github.com/BangaWanga/MusicOrganizer",
+  "commit": "b4be2599a77c5efbeec56ca1eef381d2d30c2455",
+  "source_url": "https://github.com/BangaWanga/MusicOrganizer/blob/b4be2599a77c5efbeec56ca1eef381d2d30c2455/files.py#L7-L15",
+  "caller_url": "https://github.com/BangaWanga/MusicOrganizer/blob/b4be2599a77c5efbeec56ca1eef381d2d30c2455/app.py#L15",
+  "archive": {
+    "name": "snapshot.zip",
+    "size_bytes": 6135455,
+    "sha256": "8d51b4e76bc4e839798c2e6f2a7c094f047b33166bb7ee67711c4e203cb59ec3",
+    "zip_comment": "b4be2599a77c5efbeec56ca1eef381d2d30c2455",
+    "archive_root": "MusicOrganizer-b4be2599a77c5efbeec56ca1eef381d2d30c2455",
+    "source_location_note": "Locally supplied local snapshot downloaded under user authorization; archive/source not copied into VersionLens. ZIP comment and root label are consistent with the fixed commit, not an independent signed-commit verification."
+  },
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "48d9457e7fcb3935c75fba33967161106722a561fcde0dc407c905674b003a8c",
+      "size_bytes": 18
+    },
+    {
+      "path": "ableton.py",
+      "sha256": "e0fb46189a6b18e0b6e745754e2820637edceec758895b85c180b3121e42bae7",
+      "size_bytes": 8103
+    },
+    {
+      "path": "app.py",
+      "sha256": "02b64e0534b7257ca9279dfbc68c4dead2c286a679aa08284ee6840d9ffe646a",
+      "size_bytes": 2241
+    },
+    {
+      "path": "bin/sisy21.als",
+      "sha256": "ac563e27bb105a0da9b4d0d6adb77e7a21e5df6617f2d8287a65a86bbc147547",
+      "size_bytes": 7011919
+    },
+    {
+      "path": "config/__init__.py",
+      "sha256": "08185b3835ea26ed44e842b56249f51fb4ef79c27578a46581f253b1422a9402",
+      "size_bytes": 45
+    },
+    {
+      "path": "config/_config.py",
+      "sha256": "c2ba0e04e52a83fd54d9fee97dd9485bf4239e52d6084a57c3513f091795b611",
+      "size_bytes": 648
+    },
+    {
+      "path": "DBIdea",
+      "sha256": "f27c19ffdd7ef154193f18de3aa2cb239e315246063b17caaaf1b8700e749baf",
+      "size_bytes": 264
+    },
+    {
+      "path": "files.py",
+      "sha256": "cee62366e05bd7f158736a20f70b8163f03fe22eaad8ab65aa2d18029f7dc1f7",
+      "size_bytes": 340
+    },
+    {
+      "path": "MusicOrganizerVue/index.html",
+      "sha256": "5790c43c1e3a2edbc0be13fb79a23a45e08de89e5bad9ebb46c60ce545873160",
+      "size_bytes": 332
+    },
+    {
+      "path": "MusicOrganizerVue/src/App.vue",
+      "sha256": "a80e07b89380b46bf512a41f83d938259bd08371c3e82e2a6aa0151f0e553f73",
+      "size_bytes": 1824
+    },
+    {
+      "path": "MusicOrganizerVue/src/components/AbletonProjectTable.vue",
+      "sha256": "842fb41aee42e8c7b2b618749b008520d221ed76811a8bf3edfe9c5023b0d488",
+      "size_bytes": 1763
+    },
+    {
+      "path": "MusicOrganizerVue/src/components/Frontview.vue",
+      "sha256": "915f1f4409ff992e02122fbcda9a83a64a5693fbd95b3347deb931813adf2570",
+      "size_bytes": 2500
+    },
+    {
+      "path": "MusicOrganizerVue/src/components/HelloWorld.vue",
+      "sha256": "3300de1497bf95c84af10741163eeeb484f696e42c1edc5f8685625eebab6e1f",
+      "size_bytes": 700
+    },
+    {
+      "path": "MusicOrganizerVue/src/components/Projectview.vue",
+      "sha256": "e5e2be119cec2ee54c4fc5d2212875639b558db9363bc2f939c484ff57139ecb",
+      "size_bytes": 4425
+    },
+    {
+      "path": "MusicOrganizerVue/src/components/Systemview.vue",
+      "sha256": "f6e8d30843cb437f0783fc498e273d65deefb22973c04b483a27416c358eac5f",
+      "size_bytes": 4688
+    },
+    {
+      "path": "MusicOrganizerVue/src/components/TheWelcome.vue",
+      "sha256": "6eb80f763073989edd0383f8da7ca727857dbe644cafa752e5a04b108e2af7fc",
+      "size_bytes": 3282
+    },
+    {
+      "path": "MusicOrganizerVue/src/main.js",
+      "sha256": "a216588f86c2806e3c92228668b8e1bb9b5ccd7c778fda7abab9ee7d5235e7ed",
+      "size_bytes": 1567
+    },
+    {
+      "path": "MusicOrganizerVue/src/router/routes.js",
+      "sha256": "45e2e0b9246a891912b4c86d7ccd2cc14baa29a1bcc96c9a595dc075fc042371",
+      "size_bytes": 710
+    },
+    {
+      "path": "page.py",
+      "sha256": "5aac9ab3c5910c11dc825cab1d7a21d4c40c3811f102a8465060007b11ecd721",
+      "size_bytes": 1148
+    },
+    {
+      "path": "README.md",
+      "sha256": "24c16b53e5238692e2b3bd63a54e4f9ea3175b8cad62433785a53095145c2fe7",
+      "size_bytes": 449
+    },
+    {
+      "path": "recorder.py",
+      "sha256": "9af5dffbfe3fa86ee96a291e1db71aae7cb13357a42252b34e284b68944da477",
+      "size_bytes": 942
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "65d75ae156fbb47d86f0c9411c97c211ea5fc967d78bfdde194aaf85e0c44991",
+      "size_bytes": 142
+    },
+    {
+      "path": "system_processor/environment.py",
+      "sha256": "85817300058399f10e662a700871ab54516dcc94412e2c02f002ce3eabfd4ecb",
+      "size_bytes": 112
+    },
+    {
+      "path": "system_processor/system.py",
+      "sha256": "41f720cd428b8bb3f141bd7c20cb31319fddf05d858817603526b259b6d0bce4",
+      "size_bytes": 449
+    },
+    {
+      "path": "templates/index.html",
+      "sha256": "a91bfcfa6a2abad812cf0af040f34a7362a2b645e8d2ecc080d931e33755fb1a",
+      "size_bytes": 1136
+    },
+    {
+      "path": "templates/project_view.html",
+      "sha256": "08d38dbfb85c67623de694b04abfa3b66f4a673413f7df6e61b23a4e9d4f3279",
+      "size_bytes": 1145
+    }
+  ],
+  "source_integrity": {
+    "current_archive_members_match_extracted_files": true,
+    "file_count": 26,
+    "owner_reported_pre_post_scan_sha256_unchanged": true,
+    "owner_original_pre_post_hash_logs_supplied": false,
+    "note": "Dot matched current ZIP member bytes to all 26 extracted files, without extraction, and checked the two source expressions. Historical pre/post comparison was reported in the separate local verification session."
+  },
+  "report": {
+    "file": "report.json",
+    "raw_owner_report_sha256": "d3eed09eaa9bd2e05e6700a918ff945596f58bcabcabe84360e3426390eadb04",
+    "saved_report_sha256": "d3eed09eaa9bd2e05e6700a918ff945596f58bcabcabe84360e3426390eadb04",
+    "size_bytes": 275286,
+    "encoding": "UTF-8 with BOM",
+    "absolute_local_paths_found": false,
+    "redaction_count": 0,
+    "byte_identical_to_owner_report": true,
+    "note": "No machine-local absolute path found. Raw report remains unchanged, including BOM, conclusions and all diagnostics."
+  },
+  "owner_scan": {
+    "date": "2026-12-24",
+    "command_template": "python -B cli.py \"<existing fixed-commit source root>\" --source 3.12 --target 3.13",
+    "analyzer_python": "3.11.8",
+    "source_version": "3.12",
+    "target_version": "3.13",
+    "reported_exit_code": 2,
+    "exit_log_supplied": false,
+    "report_summary": {
+      "judgments": {
+        "risk": 1,
+        "not_impacted": 1,
+        "unknown": 146
+      },
+      "call_inventory": {
+        "total_syntactic_calls": 149,
+        "confirmed_target_calls": 1,
+        "resolved_other_api_calls": 2,
+        "identity_unresolved_calls": 146
+      },
+      "files_scanned": 8,
+      "diagnostics": 1,
+      "repository_status": "risk",
+      "repository_status_reason": "Scoped exclusions never certify repository safety."
+    },
+    "report_diagnostics": [
+      {
+        "file": "recorder.py",
+        "status": "unknown",
+        "reason_code": "source_scan_failed",
+        "error_type": "IndentationError",
+        "reason": "Source could not be read or parsed by the analyzer's Python; this is missing analysis coverage, not a migration judgment.",
+        "line": 21,
+        "parser_offset_1based": 1,
+        "parser_message": "expected an indented block after class definition on line 19"
+      }
+    ],
+    "python_files_discovered": 9,
+    "publisher_program_executed": false,
+    "dot_reexecuted_scan": false,
+    "note": "A separate local verification session ran VersionLens on the local snapshot under user authorization. Dot read original output and existing bytes only.",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "analyzer_current_manifest_at_audit": {
+    "base_commit": "fea8c7f8c8857a443f818b595b41e50f7feff075",
+    "state": "uncommitted_worktree",
+    "prior_manifest_sha256": "856842be513d3b6e4acb034ef0fe473fc2794d70b3ec688cdf196e206bbfec9d",
+    "current_manifest_files_all_matched": true,
+    "file_count": 73,
+    "code_sha256": {
+      "assessment.py": "c87f276b35b3ee89b32dee265bf7ca972c24f6dfa5916cf043ca5fcb86580a8a",
+      "changes.py": "8709a2f688402b973bc3f62614863f36b819a782a15576c2e750dbf6be457000",
+      "cli.py": "66176426389fef57abcebdf155c826b8ffbd051e508584a4e7b1e0e0701b28c7",
+      "evidence.py": "d9ee4f081289d7d772c6ea6341d59538c96a7aa95e0c4e0478aa5322e88158b5",
+      "models.py": "37d4b6260b287fe1612feaf0c728a9d330928750978bee962b4aa79e978fc844",
+      "report.py": "bfced2645cece7dbff6e8530941da37303a42bc1753de5de1cba741168694e73",
+      "scanner.py": "cec3f2d86643b07c77a29e6c4fc51cbe6fafd833b71725fbe833576166c94f33"
+    },
+    "note": "Observed current prior worktree fingerprints before documentation update, not independent proof of historical scan execution bytes."
+  },
+  "manual_annotation": {
+    "provenance": "The separate local verification session and Dot previously reviewed fixed public source; the local verification session confirmed the actual report. One selected call only, not a complete gold annotation.",
+    "expected_api": "pathlib.Path.glob",
+    "expected_pattern": "**",
+    "location": {
+      "file": "files.py",
+      "line": 9,
+      "column_utf8": 21,
+      "end_line": 9,
+      "end_column_utf8": 56
+    },
+    "expression": "Path(PROJECT_FILES_PATH).glob('**')",
+    "expected_signature_status": "not_impacted",
+    "expected_behavior_status": "risk",
+    "downstream": {
+      "api": "pathlib.Path.iterdir",
+      "line": 11,
+      "column_utf8": 20,
+      "expression": "directory.iterdir()",
+      "receiver": "directory",
+      "guard_status": "no_recognized_guard",
+      "guards": []
+    },
+    "guard_status": "no_recognized_guard",
+    "context_status": "direct_loop_partial",
+    "loop_body_supported": false,
+    "expected_change_ids": [
+      "glob-signature-312-313",
+      "glob-terminal-star-312-313"
+    ],
+    "expected_reason_codes": [
+      "keyword_addition_only",
+      "non_directory_iterdir"
+    ],
+    "sufficient_evidence_sets_by_event": {
+      "signature": [
+        [
+          "glob-signature-312",
+          "glob-signature-313"
+        ]
+      ],
+      "behavior": [
+        [
+          "glob-signature-312",
+          "glob-signature-313",
+          "glob-terminal-star-312",
+          "glob-terminal-star-313",
+          "iterdir-nondirectory-313"
+        ]
+      ]
+    },
+    "note": "Risk is conditional on a non-directory becoming a match and reaching iterdir; no actual failure on this program has been reproduced. The separate fixed-tree replay is mechanism evidence."
+  },
+  "open_gaps": [
+    "recorder.py IndentationError at line 21: coverage missing, not a migration judgment",
+    "146 unresolved judgments include ordinary calls; no independent truth labels for all calls",
+    "one confirmed target, no representative real-world precision or generalization estimate",
+    "real protected/negative target cases and broader coverage not independently verified",
+    "no candidate program execution or actual candidate failure reproduction",
+    "repository-wide safety cannot be inferred"
+  ],
+  "dot_verification": {
+    "date": "2026-12-24",
+    "result": {
+      "status": "verified_retained_record",
+      "case_id": "musicorganizer-b4be259-files-glob",
+      "report_sha256": "d3eed09eaa9bd2e05e6700a918ff945596f58bcabcabe84360e3426390eadb04",
+      "report_check": {
+        "files_discovered": 9,
+        "files_scanned": 8,
+        "diagnostics": 1,
+        "confirmed_targets": 1,
+        "judgments": {
+          "risk": 1,
+          "not_impacted": 1,
+          "unknown": 146
+        }
+      },
+      "archive_check": {
+        "verified_files": 26
+      },
+      "source_check": {
+        "verified_files": 26
+      },
+      "owner_report_check": "byte_identical",
+      "scope": "Integrity and retained-report consistency only; no candidate execution or rescan."
+    },
+    "command_template": "python -B verify_real_case.py --archive \"<existing snapshot.zip>\" --source \"<existing extracted commit root>\" --owner-report \"<existing original report.json>\"",
+    "tests_passed": 74,
+    "new_integrity_and_mixed_coverage_tests": 7,
+    "note": "Read-only verification of existing materials, no candidate rescanning or execution. Retained report is byte-identical; no local path redaction necessary."
+  },
+  "owner_independent_record_recheck": {
+    "reported_on": "2026-12-24",
+    "reported_local_time": "09:37:36+08:00",
+    "original_report_sha256_byte_identical": true,
+    "verify_real_case_existing": {
+      "archive_verified_files": 26,
+      "source_verified_files": 26,
+      "owner_report_check": "byte_identical",
+      "scope": "Integrity and retained-report consistency only, no candidate rescan or execution"
+    },
+    "manual_source_observation_and_static_scan_previously_completed": true,
+    "all_calls_independently_annotated": false,
+    "real_protected_negative_verified": false,
+    "actual_candidate_failure_reproduced": false,
+    "state": "record_rechecked_locally_not_stage_signoff",
+    "execution_actor": "separate local verification session (reported in chat)"
+  },
+  "attribution_correction": {
+    "reported_on": "2026-12-24",
+    "execution_actor": "separate local verification session (reported in chat)",
+    "user_role": "Authorized continuation and snapshot download only; no personal execution or P0 signoff.",
+    "legacy_field_semantics": "Historical owner_* keys and owner_reported_fixed_tree_replay identifiers are retained for schema/benchmark compatibility; independent execution and reporting refer to the separate local verification session (reported in chat), not personal user execution or signoff."
+  }
+}

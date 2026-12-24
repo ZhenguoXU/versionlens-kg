@@ -1,0 +1,3421 @@
+{
+  "dataset": "versionlens-p0-controlled-v1",
+  "annotation_scope": "One manually labeled call per source file; overlapping paired variants of two semantic changes, not independent observations. Gold is separate from assessment inputs. Context/evidence annotations added after review of source and official catalogue; not blinded. Entire dataset is one development partition; no held-out precision estimate.",
+  "cases": [
+    {
+      "case_id": "plain_terminal",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/plain_terminal.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "No directory check.",
+      "source_sha256": "4fabfd15e63d5d98514854bcdbb6d75226e0ab9b335668376b090a0682a007ca",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "owner_reported_fixed_tree_replay",
+        "record": "acceptance_observations.json",
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "same_guard",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/same_guard.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "rationale": "Same result checked before use.",
+      "source_sha256": "0e04401480128ce3240969945096007691feb297845169da1b6b300a9f485d23",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [
+          {
+            "line": 4,
+            "expression": "p.is_dir()"
+          }
+        ],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "same_object_is_dir",
+            "guards": [
+              {
+                "line": 4,
+                "expression": "p.is_dir()",
+                "receiver": "p"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "same_result_guard"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313",
+            "is-dir-check-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313",
+              "is-dir-check-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "owner_reported_fixed_tree_replay",
+        "record": "acceptance_observations.json",
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "wrong_guard",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/wrong_guard.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Root check does not restrict returned result.",
+      "source_sha256": "04d90071ad9ea54673420c0e6394e72ffabb1c78317a00c712c3f193e09ef2d6",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [
+          {
+            "line": 4,
+            "expression": "root.is_dir()"
+          }
+        ],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "other_object_is_dir",
+            "guards": [
+              {
+                "line": 4,
+                "expression": "root.is_dir()",
+                "receiver": "root"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313",
+            "is-dir-check-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313",
+              "is-dir-check-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "owner_reported_fixed_tree_replay",
+        "record": "acceptance_observations.json",
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "trailing_slash",
+      "group_id": "pattern_pair",
+      "file": "controlled_cases/trailing_slash.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**/\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "rationale": "Directory restriction in both versions.",
+      "source_sha256": "3aec35e9358b10b6b55ac4def183fdbb1dfcfddd27f6a642704799f0e0260f7d",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 25,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**/",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**/\""
+        ],
+        "keywords": [],
+        "pattern": "**/",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "excluded_by_directory_only_pattern",
+        "downstream_exposure": "specific_non_directory_risk_excluded"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "glob-trailing-slash-312-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "glob-trailing-slash-312-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "owner_reported_fixed_tree_replay",
+        "record": "acceptance_observations.json",
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "nested_terminal",
+      "group_id": "nested_pair",
+      "file": "controlled_cases/nested_terminal.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"assets/**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Whole terminal recursive component.",
+      "source_sha256": "3ce3508f003e2028b4335cb95fbae0516e6808c72c238b83ac6598cf7408af2a",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 31,
+      "syntactic_context": {
+        "literal_pattern_if_present": "assets/**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"assets/**\""
+        ],
+        "keywords": [],
+        "pattern": "assets/**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "owner_reported_fixed_tree_replay",
+        "record": "acceptance_observations.json",
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "nested_trailing",
+      "group_id": "nested_pair",
+      "file": "controlled_cases/nested_trailing.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"assets/**/\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "rationale": "Trailing directory restriction.",
+      "source_sha256": "efd962fc9a57c84be82d2ea7cec28e4dc335048d9252ecb7a3e6810e738721b7",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 32,
+      "syntactic_context": {
+        "literal_pattern_if_present": "assets/**/",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"assets/**/\""
+        ],
+        "keywords": [],
+        "pattern": "assets/**/",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "excluded_by_directory_only_pattern",
+        "downstream_exposure": "specific_non_directory_risk_excluded"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "glob-trailing-slash-312-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "glob-trailing-slash-312-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "owner_reported_fixed_tree_replay",
+        "record": "acceptance_observations.json",
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "nonterminal",
+      "group_id": "pattern_pair",
+      "file": "controlled_cases/nonterminal.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**/*.txt\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "rationale": "Not the terminal recursive change; other risks possible.",
+      "source_sha256": "ad08d8cf942187602948f28cbac04ded95d29871354fa1833bf26ef35d2aa26d",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 30,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**/*.txt",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**/*.txt\""
+        ],
+        "keywords": [],
+        "pattern": "**/*.txt",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "not_terminal_recursive",
+        "downstream_exposure": "specific_change_not_applicable"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "ordinary_wildcard",
+      "group_id": "pattern_pair",
+      "file": "controlled_cases/ordinary_wildcard.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"*.txt\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "rationale": "No terminal recursive component.",
+      "source_sha256": "cd5e6c4ff3405f69421cd39daf06b7077c371935735c627badddc1ac205d6378",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 27,
+      "syntactic_context": {
+        "literal_pattern_if_present": "*.txt",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"*.txt\""
+        ],
+        "keywords": [],
+        "pattern": "*.txt",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "not_terminal_recursive",
+        "downstream_exposure": "specific_change_not_applicable"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "embedded_star",
+      "group_id": "pattern_pair",
+      "file": "controlled_cases/embedded_star.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"item**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Embedded ** invalid in 3.12, not terminal-recursion behavior.",
+      "source_sha256": "d71d403a0034ea955c46367f8133e720831faa007f076e5b12fd3fb2543c40eb",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 28,
+      "syntactic_context": {
+        "literal_pattern_if_present": "item**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"item**\""
+        ],
+        "keywords": [],
+        "pattern": "item**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Embedded ** invalid in 3.12, not terminal-recursion behavior.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Embedded ** invalid in 3.12, not terminal-recursion behavior.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "empty_pattern",
+      "group_id": "invalid_pattern",
+      "file": "controlled_cases/empty_pattern.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Invalid or unsupported source pattern.",
+      "source_sha256": "332e721abbf9df332682e10567029f197ff5786b7a97c75a106a32894a0b439f",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 22,
+      "syntactic_context": {
+        "literal_pattern_if_present": "",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"\""
+        ],
+        "keywords": [],
+        "pattern": "",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Invalid or unsupported source pattern.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Invalid or unsupported source pattern.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "absolute_pattern",
+      "group_id": "invalid_pattern",
+      "file": "controlled_cases/absolute_pattern.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"/**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Absolute pattern out of scope.",
+      "source_sha256": "b08922fa5c40833b5ba1f9fe6ca037a6abef3956c11808ced589b584ce01841d",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 25,
+      "syntactic_context": {
+        "literal_pattern_if_present": "/**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"/**\""
+        ],
+        "keywords": [],
+        "pattern": "/**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Absolute pattern out of scope.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Absolute pattern out of scope.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "backslash",
+      "group_id": "invalid_pattern",
+      "file": "controlled_cases/backslash.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"assets\\\\**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Platform-dependent separator.",
+      "source_sha256": "375f1fec3d2dbd0da6fbd57ef068275f1765a5baba07005c2c38c6bd0ae3ed88",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 32,
+      "syntactic_context": {
+        "literal_pattern_if_present": "assets\\**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"assets\\\\**\""
+        ],
+        "keywords": [],
+        "pattern": "assets\\**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Platform-dependent separator.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Platform-dependent separator.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "bracket_pattern",
+      "group_id": "invalid_pattern",
+      "file": "controlled_cases/bracket_pattern.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"[ab]/**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Outside supported portable grammar.",
+      "source_sha256": "0ea6653aa5c846798e19f69faed0163cec0d0edf7c8e60acec2d97f9d51dcd9d",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 29,
+      "syntactic_context": {
+        "literal_pattern_if_present": "[ab]/**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"[ab]/**\""
+        ],
+        "keywords": [],
+        "pattern": "[ab]/**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Outside supported portable grammar.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Outside supported portable grammar.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "dynamic_pattern",
+      "group_id": "dynamic_args",
+      "file": "controlled_cases/dynamic_pattern.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(pattern)",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Pattern not statically known.",
+      "source_sha256": "eae7f5ac77f897dee440fef86d9ebada8a89d8a30c0a22bfc97cfedd7523fa94",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 27,
+      "syntactic_context": {
+        "literal_pattern_if_present": null,
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "pattern"
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Pattern not statically known.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Pattern not statically known.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "dynamic_kwargs",
+      "group_id": "dynamic_args",
+      "file": "controlled_cases/dynamic_kwargs.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\", **options)",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Dynamic keyword expansion.",
+      "source_sha256": "8d5d0676c587cce7e98098d491dae678e030bd11eb82c0d4ea42d050128a8d70",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 35,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": null,
+            "expression": "options"
+          }
+        ],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Dynamic keyword expansion.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Dynamic keyword expansion.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "dynamic_star",
+      "group_id": "dynamic_args",
+      "file": "controlled_cases/dynamic_star.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(*args)",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Dynamic positional expansion.",
+      "source_sha256": "d305f80f820925b3a3652f37b3e12a9ace5ee7aa27b9222b18ea437e7c4d9951",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 25,
+      "syntactic_context": {
+        "literal_pattern_if_present": null,
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "*args"
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Dynamic positional expansion.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Dynamic positional expansion.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "explicit_new_keyword",
+      "group_id": "signature_pair",
+      "file": "controlled_cases/explicit_new_keyword.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\", recurse_symlinks=False)",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "3.12 source signature does not accept new keyword.",
+      "source_sha256": "3b10a91976c8d9cf912247c3f36ff34ec079d03d9beb8725bfe6d614fddae042",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 48,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "recurse_symlinks",
+            "expression": "False"
+          }
+        ],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "source_incompatible",
+        "behavior_trigger": "source_incompatible",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "3.12 source signature does not accept new keyword.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "3.12 source signature does not accept new keyword.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "old_keyword",
+      "group_id": "signature_pair",
+      "file": "controlled_cases/old_keyword.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\", case_sensitive=False)",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Existing keyword valid in both versions.",
+      "source_sha256": "99b1125a0ab81b5e6282a0cf60610a04b9fa4a83b91a975be31dfe27f4f13888",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 46,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "case_sensitive",
+            "expression": "False"
+          }
+        ],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "dynamic_old_keyword",
+      "group_id": "signature_pair",
+      "file": "controlled_cases/dynamic_old_keyword.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\", case_sensitive=flag)",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Dynamic keyword value conservatively unknown.",
+      "source_sha256": "909f1e8729096f6c6f9d54b1947620c8cf0b494a15168d84d631f273cfaa957c",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 45,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "case_sensitive",
+            "expression": "flag"
+          }
+        ],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Dynamic keyword value conservatively unknown.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Dynamic keyword value conservatively unknown.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "keyword_pattern",
+      "group_id": "signature_pair",
+      "file": "controlled_cases/keyword_pattern.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(pattern=\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Keyword form binds pattern.",
+      "source_sha256": "d892f5799ae6cfd47f214c7ce218f37e57eb2fa7f9bce9ccaaf355bbe422a299",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 32,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [],
+        "keywords": [
+          {
+            "name": "pattern",
+            "expression": "\"**\""
+          }
+        ],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "invalid_duplicate",
+      "group_id": "dynamic_args",
+      "file": "controlled_cases/invalid_duplicate.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\", pattern=\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "unknown",
+        "behavior": "unknown"
+      },
+      "rationale": "Duplicate pattern binding.",
+      "source_sha256": "123bf669d7381ac5be2e01150923992c289c3c21ff1c06542069952e67a16807",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 38,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [
+          {
+            "name": "pattern",
+            "expression": "\"**\""
+          }
+        ],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "unknown",
+        "behavior_trigger": "unknown",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Duplicate pattern binding.",
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Duplicate pattern binding.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "unknown_receiver",
+      "group_id": "identity_pair",
+      "file": "controlled_cases/unknown_receiver.py",
+      "line": 2,
+      "column_utf8": 13,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Unresolved receiver.",
+      "source_sha256": "b4322dd8e10fc254851897da57cd7e0844f3dc444420ac2dd6bd61adb78b21e0",
+      "partition": "development",
+      "end_line": 2,
+      "end_column_utf8": 28,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "aliased_import",
+      "group_id": "identity_pair",
+      "file": "controlled_cases/aliased_import.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Module alias resolved.",
+      "source_sha256": "1b5ba21667adc9b7f99e0f4fdffdb4387b2dbda733c0cdafa3be366527e5e6d8",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "class_alias",
+      "group_id": "identity_pair",
+      "file": "controlled_cases/class_alias.py",
+      "line": 4,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Constructor alias resolved.",
+      "source_sha256": "12b7cf90012a5598cb03895cb11b5f01f6e6a6b4e1fda63e757a4760fe8fc913",
+      "partition": "development",
+      "end_line": 4,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "receiver_alias",
+      "group_id": "identity_pair",
+      "file": "controlled_cases/receiver_alias.py",
+      "line": 4,
+      "column_utf8": 9,
+      "expression": "alias.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Receiver alias resolved.",
+      "source_sha256": "3528a893bb6d6ffd3a8661cf39436ecd90d0a794ae352910e1b4727024ac1a5d",
+      "partition": "development",
+      "end_line": 4,
+      "end_column_utf8": 25,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "alias",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "parameter_shadow",
+      "group_id": "shadow_pair",
+      "file": "controlled_cases/parameter_shadow.py",
+      "line": 3,
+      "column_utf8": 13,
+      "expression": "P(\".\").glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Parameter shadows class alias.",
+      "source_sha256": "349498467b99ef1abad5f6639f3d27bb0034c0acaf7cbb5aa379675a69a18e66",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 30,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": "P(\".\")",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "late_local_shadow",
+      "group_id": "shadow_pair",
+      "file": "controlled_cases/late_local_shadow.py",
+      "line": 3,
+      "column_utf8": 4,
+      "expression": "P(\".\").glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Local binding shadows global even before assignment.",
+      "source_sha256": "a040c369e8de1552e18c926d79fc2f5c20db039e4b2724b412dbd99e25ba0d00",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 21,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": "P(\".\")",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "module_rebind",
+      "group_id": "shadow_pair",
+      "file": "controlled_cases/module_rebind.py",
+      "line": 4,
+      "column_utf8": 0,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Root rebound to unknown object.",
+      "source_sha256": "397c12ee8f831c7a1abdce40889de29303cbfea29eb3b8d76fe3a80e788d0fba",
+      "partition": "development",
+      "end_line": 4,
+      "end_column_utf8": 15,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "branch_conflict",
+      "group_id": "branch_pair",
+      "file": "controlled_cases/branch_conflict.py",
+      "line": 5,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Branch bindings disagree.",
+      "source_sha256": "7b438ecdafaf5b2e473f04eca15440d355a886f599db1aefab0d5422ea781407",
+      "partition": "development",
+      "end_line": 5,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "branch_agreement",
+      "group_id": "branch_pair",
+      "file": "controlled_cases/branch_agreement.py",
+      "line": 7,
+      "column_utf8": 9,
+      "expression": "alias.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Both branches bind same object.",
+      "source_sha256": "e87c8136ec27688a5bc8004681e9f0afcd8c52f5ab776de55f97b83eaa27e93d",
+      "partition": "development",
+      "end_line": 7,
+      "end_column_utf8": 25,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "alias",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 8,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "dynamic_getattr",
+      "group_id": "dispatch_pair",
+      "file": "controlled_cases/dynamic_getattr.py",
+      "line": 3,
+      "column_utf8": 0,
+      "expression": "getattr(root, method)(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Dynamic dispatch.",
+      "source_sha256": "e9f9f35caeeb0fbd68662ff484afe5d48bd32cf2b6d22e395931db3840b705d7",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 27,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": null,
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "bound_method",
+      "group_id": "dispatch_pair",
+      "file": "controlled_cases/bound_method.py",
+      "line": 4,
+      "column_utf8": 0,
+      "expression": "f(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Method-object alias not modeled.",
+      "source_sha256": "10443eb1c7d93d22359046c928b86ded60ae1b53bc3a0d5bef39b45db4ba631e",
+      "partition": "development",
+      "end_line": 4,
+      "end_column_utf8": 7,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": null,
+        "api_resolution": "unknown",
+        "receiver": null,
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": null,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "other_glob",
+      "group_id": "identity_pair",
+      "file": "controlled_cases/other_glob.py",
+      "line": 2,
+      "column_utf8": 0,
+      "expression": "g.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": null,
+        "behavior": null
+      },
+      "rationale": "Different resolved API; no migration judgment.",
+      "source_sha256": "65ee315365711057180a74fc0b9789738f982095c1417f6e7df49d15f199f113",
+      "partition": "development",
+      "end_line": 2,
+      "end_column_utf8": 12,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "glob.glob",
+        "api_resolution": "resolved",
+        "receiver": "g",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": null,
+        "pattern_known": false,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": false,
+        "source_argument_binding": "unknown_or_out_of_scope",
+        "behavior_trigger": "unknown_or_out_of_scope",
+        "downstream_exposure": "unknown_or_out_of_scope"
+      },
+      "evidence_expectations": {},
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "or_guard",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/or_guard.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "rationale": "OR is not a proved same-result guard.",
+      "source_sha256": "8b58205ea6d3ab8b0143c11b5aae63071ad8026124eb9938cabc8dbba9e207ea",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [
+          {
+            "line": 4,
+            "expression": "p.is_dir() or flag"
+          }
+        ],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "unknown",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "OR is not a proved same-result guard.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "early_continue",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/early_continue.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "rationale": "Early-exit dominance not modeled.",
+      "source_sha256": "e7579402cda2c09dba2411805bd1064c592ead77418a6f804b960a7dc441460e",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [
+          {
+            "line": 4,
+            "expression": "not p.is_dir()"
+          }
+        ],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 6,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "unknown",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Early-exit dominance not modeled.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "rebound_result",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/rebound_result.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "rationale": "No linked original result after rebinding.",
+      "source_sha256": "6b255edde132d05e7310f943a43a58189c541f3bf2ea1fb17711f4b5c8161f08",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [
+          {
+            "line": 4,
+            "expression": "p.is_dir()"
+          }
+        ],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "No linked original result after rebinding.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "guard_then_escape",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/guard_then_escape.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "rationale": "Additional unmodeled escape prevents exclusion.",
+      "source_sha256": "e8c5506cda01f954b0f06ca1a3aaf82937fbc36eb7fa750e379418eac0447a9d",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [
+          {
+            "line": 4,
+            "expression": "p.is_dir()"
+          }
+        ],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": false,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 5,
+            "column_utf8": 13,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "same_object_is_dir",
+            "guards": [
+              {
+                "line": 4,
+                "expression": "p.is_dir()",
+                "receiver": "p"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "Additional unmodeled escape prevents exclusion.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "no_downstream",
+      "group_id": "guard_pair",
+      "file": "controlled_cases/no_downstream.py",
+      "line": 3,
+      "column_utf8": 0,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "unknown",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "unknown"
+      },
+      "rationale": "No downstream use established.",
+      "source_sha256": "dc00f1f291e5dabf896f09a7ad721bccc02e2d0f2f5764e94d5ad349920aafe7",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 15,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unknown"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [],
+          "unresolved_condition": "No downstream use established.",
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "non_ascii",
+      "group_id": "location_pair",
+      "file": "controlled_cases/non_ascii.py",
+      "line": 3,
+      "column_utf8": 14,
+      "expression": "root.glob(\"*.txt\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "not_impacted",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "not_impacted"
+      },
+      "rationale": "Byte offsets differ from character offsets.",
+      "source_sha256": "5d7d40df309b2dedc9651e25075c3856a9696e9646833b47ad31c711cd996900",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 32,
+      "syntactic_context": {
+        "literal_pattern_if_present": "*.txt",
+        "loop_target": null,
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"*.txt\""
+        ],
+        "keywords": [],
+        "pattern": "*.txt",
+        "pattern_known": true,
+        "loop_target": null,
+        "context_status": "unknown",
+        "loop_body_supported": false,
+        "downstream": []
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "not_terminal_recursive",
+        "downstream_exposure": "specific_change_not_applicable"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    },
+    {
+      "case_id": "never_execute",
+      "group_id": "execution_pair",
+      "file": "controlled_cases/never_execute.py",
+      "line": 3,
+      "column_utf8": 9,
+      "expression": "root.glob(\"**\")",
+      "source_version": "3.12",
+      "target_version": "3.13",
+      "expected_status": "risk",
+      "expected_events": {
+        "signature": "not_impacted",
+        "behavior": "risk"
+      },
+      "rationale": "Static scanner must not execute source.",
+      "source_sha256": "6583550392ad3b02621eb59bc96ceddab78add7f72d4b4bfa00e37404c57df63",
+      "partition": "development",
+      "end_line": 3,
+      "end_column_utf8": 24,
+      "syntactic_context": {
+        "literal_pattern_if_present": "**",
+        "loop_target": "p",
+        "guard_conditions": [],
+        "note": "Syntax only; not proof of receiver identity or protection."
+      },
+      "expected_context": {
+        "api": "pathlib.Path.glob",
+        "api_resolution": "resolved",
+        "receiver": "root",
+        "arguments": [
+          "\"**\""
+        ],
+        "keywords": [],
+        "pattern": "**",
+        "pattern_known": true,
+        "loop_target": "p",
+        "context_status": "direct_loop_partial",
+        "loop_body_supported": true,
+        "downstream": [
+          {
+            "api": "pathlib.Path.iterdir",
+            "line": 4,
+            "column_utf8": 9,
+            "expression": "p.iterdir()",
+            "receiver": "p",
+            "guard_status": "no_recognized_guard",
+            "guards": []
+          }
+        ]
+      },
+      "expected_applicability": {
+        "api_change_established": true,
+        "source_argument_binding": "supported",
+        "behavior_trigger": "terminal_recursive",
+        "downstream_exposure": "unprotected"
+      },
+      "evidence_expectations": {
+        "signature": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-signature-312-313"
+        },
+        "behavior": {
+          "supporting_evidence_ids": [
+            "glob-signature-312",
+            "glob-signature-313",
+            "glob-terminal-star-312",
+            "glob-terminal-star-313",
+            "iterdir-nondirectory-313"
+          ],
+          "sufficient_evidence_sets": [
+            [
+              "glob-signature-312",
+              "glob-signature-313",
+              "glob-terminal-star-312",
+              "glob-terminal-star-313",
+              "iterdir-nondirectory-313"
+            ]
+          ],
+          "unresolved_condition": null,
+          "change_id": "glob-terminal-star-312-313"
+        }
+      },
+      "runtime_reference": {
+        "kind": "static_case_only",
+        "record": null,
+        "note": "Mechanism-level replay only; the controlled source file itself was not executed."
+      }
+    }
+  ],
+  "annotation_revision": "p0-context-evidence-v2",
+  "partition": "development",
+  "repository_provenance": {
+    "repository": "versionlens-kg",
+    "source_state": "uncommitted_worktree",
+    "base_commit": "fea8c7f8c8857a443f818b595b41e50f7feff075",
+    "content_manifest": "worktree_manifest.json",
+    "note": "Base commit is not a commit containing these cases. Source bytes identified by per-case hashes."
+  },
+  "evidence_set_policy": "IDs resolve through path_glob_evidence.json. Lists of sufficient sets are disjunctive alternatives; one known sufficient set is recorded where a determinate judgment is defined. Empty lists mean no sufficient evidence for a determinate judgment; no unverified alternative sets are invented. Context and references are evaluation-only."
+}

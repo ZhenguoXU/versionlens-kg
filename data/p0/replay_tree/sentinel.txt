@@ -1,0 +1,1 @@
+VersionLens regular-file sentinel.

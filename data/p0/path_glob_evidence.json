@@ -1,0 +1,103 @@
+[
+  {
+    "evidence_id": "glob-signature-312",
+    "fact_id": "glob.signature",
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.12",
+    "applies_to": [
+      "3.12"
+    ],
+    "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+    "section": "Path.glob method signature",
+    "source_excerpt": "Path.glob(pattern, *, case_sensitive=None)",
+    "summary": "Python 3.12 的 Path.glob() 签名不包含 recurse_symlinks 参数。",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "evidence_id": "glob-signature-313",
+    "fact_id": "glob.signature",
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.13",
+    "applies_to": [
+      "3.13"
+    ],
+    "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.glob",
+    "section": "Path.glob method signature",
+    "source_excerpt": "Path.glob(pattern, *, case_sensitive=None, recurse_symlinks=False)",
+    "summary": "Python 3.13 的 Path.glob() 新增仅限关键字的 recurse_symlinks 参数，默认 False。",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "evidence_id": "glob-terminal-star-312",
+    "fact_id": "glob.terminal_double_star",
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.13",
+    "applies_to": [
+      "3.12"
+    ],
+    "source_url": "https://docs.python.org/3.13/whatsnew/3.13.html#pathlib",
+    "section": "What's New in Python 3.13 / pathlib",
+    "source_excerpt": "now return files and directories when given a pattern that ends with “**”. Previously, only directories were returned.",
+    "summary": "Python 3.13 的官方变更说明明确比较了 3.12 和 3.13：以独立 ** 路径组件结尾的模式，3.12 只返回目录，3.13 可返回文件和目录。此条证据表示源版本 3.12 的行为，适用版本不等于来源文档版本。",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "evidence_id": "glob-terminal-star-313",
+    "fact_id": "glob.terminal_double_star",
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.13",
+    "applies_to": [
+      "3.13"
+    ],
+    "source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+    "section": "Pattern language",
+    "source_excerpt": "pattern that ends with “**” returns both files and directories",
+    "summary": "以独立 ** 路径组件结尾的模式在 3.12 仅返回目录，在 3.13 起可返回文件和目录；这是独立于 recurse_symlinks 新增参数的匹配行为变化。此条记录适用于目标版本 3.13。",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "evidence_id": "glob-trailing-slash-312-313",
+    "fact_id": "glob.trailing_slash",
+    "api": "pathlib.Path.glob",
+    "doc_version": "3.12",
+    "applies_to": [
+      "3.12",
+      "3.13"
+    ],
+    "source_url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.glob",
+    "section": "Path.glob; changed in version 3.11",
+    "source_excerpt": "Return only directories if pattern ends with a pathname components separator",
+    "summary": "3.12 的 Path.glob 说明以及 3.13 的 Pattern language 均确认尾随路径分隔符限制为目录；例如 **/。两版均已核实，3.13 文档为交叉核验来源。",
+    "checked_on": "2026-12-23",
+    "corroborating_source_url": "https://docs.python.org/3.13/library/pathlib.html#pattern-language",
+    "corroborating_doc_version": "3.13"
+  },
+  {
+    "evidence_id": "iterdir-nondirectory-313",
+    "fact_id": "iterdir.requires_directory",
+    "api": "pathlib.Path.iterdir",
+    "doc_version": "3.13",
+    "applies_to": [
+      "3.13"
+    ],
+    "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.iterdir",
+    "section": "Path.iterdir",
+    "source_excerpt": "If the path is not a directory or otherwise inaccessible, OSError is raised.",
+    "summary": "Path.iterdir() 用于枚举目录的子项；路径非目录或无法访问时产生 OSError。这里只核实目标版本 3.13 的下游使用条件，并未判定调用是否受影响。",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "evidence_id": "is-dir-check-313",
+    "fact_id": "is_dir.directory_check",
+    "api": "pathlib.Path.is_dir",
+    "doc_version": "3.13",
+    "applies_to": [
+      "3.13"
+    ],
+    "source_url": "https://docs.python.org/3.13/library/pathlib.html#pathlib.Path.is_dir",
+    "section": "Path.is_dir",
+    "source_excerpt": "Return True if the path points to a directory",
+    "summary": "Checks whether the path currently refers to a directory; does not guarantee later access or absence of errors.",
+    "checked_on": "2026-12-24"
+  }
+]

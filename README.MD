@@ -1,42 +1,89 @@
 # VersionLens-KG
 
-面向研发团队的 API 版本升级影响评估与知识增强研究项目。目前处于 P0 早期开发阶段：已实现证据筛选和源码调用提取的基础模块，但尚不是端到端的升级评估工具。
+**Evidence-backed API migration impact assessment and knowledge engineering research.**
 
+面向研发团队的 API 版本升级影响评估与知识增强研究项目。当前公开内容对应 **P0 确定性、可复现的研究原型**：在不调用大模型、不执行被扫描源码的情况下，依据版本化官方证据及代码上下文生成可追溯的升级影响报告。P1、P2 尚未实现。
 
-## 项目目标
+## 当前支持范围
 
-项目希望结合源码静态分析、版本化知识和证据检索，识别依赖升级可能影响的 API 调用，并提供可追溯的判断依据。例如，Python 3.13 的 `pathlib.Path.glob` 文档包含 `recurse_symlinks` 参数，而 3.12 的签名不包含该参数。缺少目标版本的证据不等于证明该功能不受支持。
+Python **3.12 → 3.13** 的 `pathlib.Path.glob`，两个独立变化：
 
-## 当前实现
+- 签名：新增仅限关键字参数 `recurse_symlinks`。
+- 行为：以独立 `**` 路径分量结尾的模式在 3.13 可以返回普通文件及目录。本阶段重点判断新增非目录结果进入 `iterdir()` 的条件风险，并区分同一结果的 `is_dir()` 保护与根目录检查。
 
-- `evidence.py`：按 API 名称精确匹配，并检查目标版本是否在记录的 `applies_to` 中；返回匹配列表，无匹配时返回空列表。
-- `scanner.py`：读取 UTF-8 源码并遍历 AST 的调用节点，返回文件、行号、原始表达式及 `api` 字段；`api` 目前固定为 `None`，尚未解析真实 API 身份。
-- `tests/fixtures/`：包含手工整理的 3.12/3.13 `Path.glob` 文档证据和待扫描源码样本；`tests/test_evidence.py` 与 `tests/test_scanner.py` 提供 5 项自动化测试。
+`risk` 表示有证据和静态上下文支持的潜在风险；`not_impacted` 仅排除特定变化或风险机制；`unknown` 表示身份、版本、参数、证据或覆盖不足。不作整个仓库的安全结论，不涵盖所有 Python 迁移问题。
 
-## 运行与验证
+## 系统结构
 
-当前代码仅使用 Python 标准库，无需第三方依赖；以下命令在项目根目录执行。已在 Python 3.11.8 下通过 5 项测试。
-
-```bash
-python -m unittest discover -s tests -v
+```text
+官方文档 → Evidence → ChangeEvent
+                           ↓
+Python 仓库 → AST → CallSite / 调用上下文
+                           ↓
+                 版本、API、条件匹配
+                           ↓
+            确定性评估 → JSON 升级报告
 ```
 
-调用提取示例：
+| 位置 | 职责 |
+| --- | --- |
+| `versionlens_kg/models.py`、`evidence.py`、`changes.py` | 数据契约、证据校验与变更事件（均为包内模块） |
+| `versionlens_kg/scanner.py` | AST 调用识别、位置、参数、绑定和保护条件 |
+| `versionlens_kg/assessment.py` | 确定性逐调用、逐变化评估 |
+| `versionlens_kg/report.py`、`cli.py` | 只读仓库扫描、JSON 报告和命令入口（包内） |
+| `data/p0/` | 官方证据、40 个开发案例、标签、原基线和来源记录 |
+| `evaluate_p0.py`、`replay_pair.py` | 基线评测、固定目录双版本机制复现 |
+| `scripts/check_project.py`、`tests/` | 本地/公开检查、自动化回归 |
+| `pyproject.toml`、`scripts/check_wheel.py` | 开发包元数据、本地 wheel 构建验证 |
+| `docs/` | 设计、验收、复现和工程化分期 |
 
-```bash
-python -c "from scanner import scan_calls; print(scan_calls('tests/fixtures/scan_sample.py'))"
+根目录旧模块是兼容入口，实际实现集中在 `versionlens_kg/`。
+
+## 快速运行
+
+仅需 Python 标准库。原基线和本地验证使用 CPython 3.11.8，当前没有验证所有 Python 版本。从仓库根目录运行：
+
+```powershell
+python -B -m versionlens_kg data/p0/controlled_cases --source 3.12 --target 3.13
+python -B scripts/check_project.py --public-only
+python -B evaluate_p0.py
 ```
 
-示例输出包含 `root.glob("*.txt")` 的调用记录；`api` 为 `None`，不能据此判断真实 API 身份或升级风险。
+将目录参数替换为授权检查的 Python 仓库即可；原 `python -B cli.py` 入口仍兼容。报告输出 JSON 到标准输出，不自动安装依赖或执行被扫描源码。CLI 退出 0 仅代表报告没有覆盖诊断，仍可能包含风险或未知；退出 2 表示输入、证据或扫描诊断，详见 [P0 设计](docs/P0.md)。
 
-## 当前限制
+可选择使用已安装的构建工具执行 `python -B scripts/check_wheel.py`，在临时目录构建并验证 wheel，不安装、发布或保留发行产物。开发版本为 0.1.0.dev0。
 
-证据仍是少量手工样本；扫描结果尚未与证据关联，也不能替代人工核对和测试。
+## P0 验证结果（2026-12-24）
 
-## 后续计划
+| 检查 | 实际结果与限制 |
+| --- | --- |
+| 完整本地测试 | 85/85 通过；包括原 74 项、包化回归及公开基线子集校验 |
+| 公开检查 | 85 项中 80 项通过、5 项明确跳过本地保留材料相关验证 |
+| 合成开发集 | 40/40 标签一致：10 risk、6 not_impacted、24 unknown；确定性覆盖率 40%；非留出集，非真实世界精度 |
+| 旧基线 | 原始结果文件保留；包化后所有非代码指纹字段一致；打包前原代码复跑能完全匹配旧基线 |
+| 双版本固定目录 | 既有 CPython 3.12.16/3.13.16 本地复核报告 verified；固定树上的机制验证，原始运行 JSON 未留存，本轮未复跑 |
+| 真实案例 | 既有 MusicOrganizer 固定提交报告经校验；没有重新下载、扫描或执行外部仓库 |
+| CI | 已配置手动触发 Windows/Ubuntu 检查；尚未触发，未宣称远端通过 |
 
-以下为规划，不代表已经实现：
+固定目录配对复现需要两套已有且受信的解释器：
 
-- **P0**：完善 API 身份解析和版本匹配，关联调用与证据，生成可追溯的风险报告。
-- **P1**：扩充版本知识与证据，探索知识图谱和检索。
-- **P2**：探索 Agent 辅助分析与升级建议。
+```powershell
+python -B replay_pair.py --python312 "<已有 3.12 解释器>" --python313 "<已有 3.13 解释器>"
+```
+
+## 真实仓库案例与证据公开边界
+
+来源：[MusicOrganizer 固定提交](https://github.com/BangaWanga/MusicOrganizer/blob/b4be2599a77c5efbeec56ca1eef381d2d30c2455/files.py#L7-L15)。
+9 个 Python 文件中 8 个完成扫描，`recorder.py:21` 的 IndentationError 是覆盖缺口。149 个语法调用中，1 个为确认目标、2 个为其他已解析 API、146 个身份未解析；逐事件判断为 risk=1、not_impacted=1、unknown=146。目标位于 `files.py:9` 与下游 `files.py:11`，风险取决于非目录结果实际到达后续遍历。真实程序未运行，不代表实际故障、整仓安全或真实精度。
+
+[来源、哈希和标注记录](data/p0/real_case_musicorganizer/record.json) 已保留。上游固定快照未发现明确再分发许可证，包含其源码表达式的完整原始扫描报告及完整历史档案仅本地保留，未纳入公开提交。公开项目不提供外部源码、历史原件或现成完整报告；公开检查不会冒充对这些资料的再次验证。具备合法原件的本地环境可单独执行 `python -B verify_real_case.py` 或完整 `python -B scripts/check_project.py`。
+
+`data/p0/archive/p0-public-baseline.zip` 仅包含经过审查的原 P0 分析代码、受控开发样例、证据与原基线，另带子集清单；它不是本地 79 成员完整历史档案。原验收历史和局限见 [P0 验收记录](docs/P0_ACCEPTANCE.md)；详细工程化计划与公开/本地检查区分见 [工程化分期实施](docs/ENGINEERING.md)。
+
+## 后续计划（未实现）
+
+- **P1：** 版本化知识图谱、语义建模、智能检索及上下文感知证据子图选择算法，对比结构化、文本和图检索的公平基线。
+- **P2：** 有边界的 Agent 多步补证与 Harness 执行控制，对照固定工作流。
+- **Release：** 完善接口、部署、观测、许可和跨环境复现。
+
+P0 已按限定范围验收。当前项目不宣称生产级交付、普遍迁移安全、独立真实世界精度或图检索算法增益。公开可见不等于授予软件再分发许可；项目发行许可待明确。

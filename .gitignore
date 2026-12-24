@@ -3,3 +3,13 @@
 __pycache__/
 .pytest_cache/
 .env
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local-only acceptance evidence; do not stage or publish.
+/data/p0/archive/p0-pre-packaging.zip
+/data/p0/real_case_musicorganizer/report.json
+/data/p0/worktree_manifest.json
