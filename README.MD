@@ -87,3 +87,9 @@ python -B replay_pair.py --python312 "<已有 3.12 解释器>" --python313 "<已
 - **Release：** 完善接口、部署、观测、许可和跨环境复现。
 
 P0 已按限定范围验收。当前项目不宣称生产级交付、普遍迁移安全、独立真实世界精度或图检索算法增益。公开可见不等于授予软件再分发许可；项目发行许可待明确。
+
+
+## 技术文章
+
+- [Python 3.13 的 Path.glob("**") 变了：为什么检查了 is_dir() 仍可能出错？](https://zhenguoxu.github.io/posts/my-first-note/)
+- [40 个样例全部符合预期，为什么系统的确定性覆盖率只有 40%？](https://zhenguoxu.github.io/posts/judgment-coverage/)
