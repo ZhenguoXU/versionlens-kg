@@ -1,0 +1,61 @@
+name: Publish VersionLens-KG site
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: versionlens-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.11.10"
+      - name: Render the Quarto site and verify the P0 snapshot
+        working-directory: site
+        run: |
+          quarto render --no-execute
+          python3 -B pack.py "$RUNNER_TEMP/checked"
+          node --check app.js
+          node --check notes.js
+          node --check cases.js
+          mkdir "$RUNNER_TEMP/pages"
+          cp "$RUNNER_TEMP/checked/VersionLens-KG.html" "$RUNNER_TEMP/pages/index.html"
+          sha256sum "$RUNNER_TEMP/pages/index.html"
+      - name: Upload only the verified standalone page
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - name: Publish verified site
+        id: release
+        uses: actions/deploy-pages@v4

@@ -4,6 +4,8 @@
 
 面向研发团队的 API 版本升级影响评估与知识增强研究项目。当前公开内容对应 **P0 确定性、可复现的研究原型**：在不调用大模型、不执行被扫描源码的情况下，依据版本化官方证据及代码上下文生成可追溯的升级影响报告。P1、P2 尚未实现。
 
+[项目网站](https://zhenguoxu.github.io/versionlens-kg/) · [40 个受控案例](https://zhenguoxu.github.io/versionlens-kg/#cases) · [评测结果](https://zhenguoxu.github.io/versionlens-kg/#benchmarks) · [使用文档](https://zhenguoxu.github.io/versionlens-kg/#docs)
+
 ## 当前支持范围
 
 Python **3.12 → 3.13** 的 `pathlib.Path.glob`，两个独立变化：

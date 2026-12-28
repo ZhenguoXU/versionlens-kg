@@ -1,0 +1,21 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+website:
+  title: "VersionLens-KG"
+  search: false
+  open-graph: false
+  twitter-card: false
+format:
+  html:
+    minimal: true
+    template: _shell.html
+    theme: none
+    toc: false
+    embed-resources: true
+    html-math-method: plain
+    page-layout: full
+execute:
+  enabled: false
